@@ -20,9 +20,25 @@ const userSchema = new Schema(
             trim : true,
             index : true
         },
-        email : {
+        email:{
+          type : String,
+          require : true,
+          unique : true,
+          trim : true,
+          lowercase : true,  
+        },
+        fullName:{
+            type:true,
+            trim:true,
+        },
+        password:{
+            type: String,
+        },
+        isEmailVerified:{
+            type: boolean,
             
         }
+
     }
 )
 
