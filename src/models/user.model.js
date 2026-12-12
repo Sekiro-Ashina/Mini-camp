@@ -33,11 +33,24 @@ const userSchema = new Schema(
         },
         password:{
             type: String,
+            require : [true, "Password is required gng"]
         },
         isEmailVerified:{
             type: boolean,
-            
-        }
+            default: false
+        },
+        refreshToken :{
+            type: String
+        },
+        forgotPasswordToken: {
+            type: String
+        },
+        forgotPasswordExpiry:{
+            type: Date
+        },
+        
+
+
 
     }
 )
