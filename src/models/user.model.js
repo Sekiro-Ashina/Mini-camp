@@ -28,12 +28,12 @@ const userSchema = new Schema(
           lowercase : true,  
         },
         fullName:{
-            type:true,
+            type:String,
             trim:true,
         },
         password:{
             type: String,
-            require : [true, "Password is required gng"]
+            required : [true, "Password is required gng"]
         },
         isEmailVerified:{
             type: boolean,
@@ -48,11 +48,15 @@ const userSchema = new Schema(
         forgotPasswordExpiry:{
             type: Date
         },
-        
-
-
-
-    }
-)
+        emailVerificationToken:{
+            type:String,
+        },
+        emailVerificationExpiry:{
+            type:Date
+        }
+    },{
+        timestamps:true,
+    },
+);
 
 export const User = mongoose.model("user", userSchema); 
