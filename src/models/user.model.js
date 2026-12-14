@@ -1,4 +1,6 @@
 import mongoose, {Schema} from "mongoose";
+import bcrypt from "bcrypt";
+
 
 const userSchema = new Schema(
     {
@@ -58,5 +60,17 @@ const userSchema = new Schema(
         timestamps:true,
     },
 );
+
+// Write prehooks/methods just before exporting the model
+userSchema.pre("save", async function(next){
+    if(!this.isModified("password")) return next()
+    this.password = await bcrypt.hash(this.password,10) //right now the problem is if you'll change anything let say email,avatar,phone,fullname anything which is save ops, this hash() will run again and again means encrypting the encryption. But we dont want that that's why if()
+    next()
+})
+
+userSchema.methods.isPasswordCorrect = async function(password) {
+   return await bcrypt.compare(password, this.password);
+};
+
 
 export const User = mongoose.model("user", userSchema); 
