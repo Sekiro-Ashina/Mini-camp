@@ -18,6 +18,23 @@ const emailVerificationMailgenContent = (userName, verificationUrl) => {
     }
 };
 
+const passwordResetMailgenContent = (userName, passwordResetUrl) => {
+    return {
+        body:{
+            name: userName,
+            intro:"We got a request to reset your password",
+            action: {
+                instructions:"If you wish to reset your password click on the following button",
+                button:{
+                    color: '#099e2c',
+                    text:"Reset Your Password",
+                    link:passwordResetUrl
+                }
+            },
+            outro:"Need help or have any question? Just reply to this email"
+        }
+    }
+}
 
 
 export {emailVerificationMailgenContent, passwordResetMailgenContent};
